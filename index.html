@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael Septimo — Professional Dashboard</title>
+  <meta name="description" content="B2B Sales, Sales Operations, Amazon Research & Automation, and AI Systems — Michael Septimo." />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #f1f3f7;
+      --ink: #111827;
+      --ink-soft: #4b5563;
+      --ink-muted: #6b7280;
+      --line: #e5e7eb;
+      --line-strong: #d1d5db;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-ink: #1e40af;
+      --good: #047857;
+      --good-bg: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --bad: #b91c1c;
+      --bad-bg: #fef2f2;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #111827;
+      --surface-2: #1a2234;
+      --ink: #f3f4f6;
+      --ink-soft: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --line: #243044;
+      --line-strong: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-ink: #93c5fd;
+      --good: #34d399;
+      --good-bg: rgba(16, 185, 129, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --bad: #f87171;
+      --bad-bg: rgba(239, 68, 68, 0.14);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--good);
+      box-shadow: 0 0 0 3px var(--good-bg);
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-soft);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+    .theme-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      display: block;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 3.2vw, 30px);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .subtitle {
+      margin: 0 0 10px;
+      color: var(--ink-soft);
+      font-size: 15px;
+      max-width: 72ch;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--ink-soft);
+      border: 1px solid var(--line);
+    }
+    .pill.accent {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn.primary:hover {
+      opacity: 0.92;
+      color: #fff;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card.compact { padding: 16px; margin-bottom: 0; }
+    .card.clickable {
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card.clickable:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: -0.015em;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .card p { margin: 0 0 10px; color: var(--ink-soft); font-size: 14px; }
+    .card p:last-child { margin-bottom: 0; }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .kpi .num {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .kpi .lbl {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin: 22px 0 10px;
+      flex-wrap: wrap;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+    .section-title span {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    ul.clean {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+    ul.clean li { margin-bottom: 6px; }
+    ul.clean li:last-child { margin-bottom: 0; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--ink-soft);
+      border: 1px solid var(--line);
+    }
+
+    /* Scope comparison box */
+    .scope-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .scope-box {
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    .scope-box.strong { background: var(--good-bg); border-color: color-mix(in srgb, var(--good) 28%, transparent); }
+    .scope-box.limit { background: var(--warn-bg); border-color: color-mix(in srgb, var(--warn) 28%, transparent); }
+    .scope-box h4 {
+      margin: 0 0 6px;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .scope-box.strong h4 { color: var(--good); }
+    .scope-box.limit h4 { color: var(--warn); }
+    .scope-box ul { margin: 0; padding-left: 16px; color: var(--ink); }
+    .scope-box li { margin-bottom: 4px; }
+
+    /* Accordions / expandable proof cards */
+    details.acc {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    details.acc:last-child { margin-bottom: 0; }
+    details.acc summary {
+      cursor: pointer;
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.acc summary::-webkit-details-marker { display: none; }
+    details.acc summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    details.acc[open] summary::after { content: "−"; }
+    details.acc .acc-body {
+      padding: 0 16px 14px;
+      font-size: 13.8px;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      background: var(--surface);
+    }
+
+    /* Interactive Demo Widgets */
+    .demo-panel {
+      background: var(--surface-2);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .demo-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      margin-bottom: 8px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13.5px;
+    }
+    .demo-result {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .verdict-pill {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .verdict-good { background: var(--good-bg); color: var(--good); }
+    .verdict-warn { background: var(--warn-bg); color: var(--warn); }
+    .verdict-bad { background: var(--bad-bg); color: var(--bad); }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin: 10px 0 12px;
+      font-size: 13.5px;
+    }
+    .toggle-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    table.mini {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    table.mini th, table.mini td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    table.mini th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      background: var(--surface-2);
+    }
+    table.mini tr:last-child td { border-bottom: none; }
+    table.mini td.num, table.mini th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Filter chips */
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    /* Resource rows */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .res-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .res-item .title { font-weight: 700; font-size: 13.8px; }
+    .res-item .meta { font-size: 12px; color: var(--ink-muted); }
+
+    /* Timeline */
+    .timeline {
+      border-left: 2px solid var(--line-strong);
+      padding-left: 18px;
+      margin: 10px 0 0 6px;
+    }
+    .tl-item {
+      position: relative;
+      padding-bottom: 16px;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface);
+    }
+    .tl-date {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-ink);
+    }
+    .tl-role { font-weight: 700; font-size: 14.5px; }
+    .tl-desc { font-size: 13.5px; color: var(--ink-soft); margin-top: 2px; }
+
+    /* Pipeline bar */
+    .steps-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .step-box {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      background: var(--surface-2);
+    }
+    .step-box .sn {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .step-box .st { font-weight: 700; font-size: 13.5px; margin: 2px 0 3px; }
+    .step-box .sd { font-size: 12.2px; color: var(--ink-soft); }
+
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--surface);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; text-align: left; }
+      .avatar { width: 88px; height: 88px; }
+      .kpi-row, .grid-4, .form-grid, .steps-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-2, .scope-grid, .res-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .kpi-row, .form-grid, .steps-bar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Michael Septimo</span>
+      </div>
+      <nav class="nav-tabs" role="tablist" aria-label="Dashboard sections">
+        <button class="tab-btn active" data-tab="overview">Overview</button>
+        <button class="tab-btn" data-tab="sales">Sales &amp; CSR</button>
+        <button class="tab-btn" data-tab="amazon">Amazon Research</button>
+        <button class="tab-btn" data-tab="ops">Ops &amp; AI Systems</button>
+        <button class="tab-btn" data-tab="timeline">Work History</button>
+        <button class="tab-btn" data-tab="files">All Files</button>
+        <button class="theme-btn" id="themeToggle" title="Switch theme">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <img class="avatar" src="data:image/jpeg;base64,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" alt="Michael Septimo headshot" />
+      <div>
+        <h1>Michael Septimo</h1>
+        <p class="subtitle">
+          I book B2B meetings, manage customer orders, and build the tools that stop teams from redoing the same work twice.
+        </p>
+        <div class="pill-row">
+          <span class="pill accent">★ C2 Certified English</span>
+          <span class="pill">Sales &amp; Support Since 2010</span>
+          <span class="pill">Licensed Teacher · M.A.Ed.</span>
+          <span class="pill">QuickBooks · Excel · Automation</span>
+        </div>
+        <div class="action-row">
+          <button class="btn primary" data-copy="mseptimo2013@gmail.com">Copy Email</button>
+          <button class="btn" data-copy="+843456104487">Copy WhatsApp</button>
+          <button class="btn" data-copy="0928 167 5885">Copy Phone</button>
+          <a class="btn" href="https://www.linkedin.com/in/michael-septimo28" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://drive.google.com/file/d/1uLfPtck0IAOiebFqSb4FUjj276s43u2W/view?usp=sharing" target="_blank" rel="noopener">Full Resume ↗</a>
+          <a class="btn" href="https://drive.google.com/file/d/1QjGzkCzwprS_fpTtrIUt6BbHYDbpqKXA/view?usp=sharing" target="_blank" rel="noopener">C2 Cert ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== OVERVIEW ===================== -->
+    <section id="view-overview" class="view active">
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="num">15+ Years</div>
+          <div class="lbl">Sales, customer service &amp; outreach</div>
+        </div>
+        <div class="kpi">
+          <div class="num">$250K–$350K+</div>
+          <div class="lbl">Sales pipeline built (cold B2B, 5 mos)</div>
+        </div>
+        <div class="kpi">
+          <div class="num">C2 Level</div>
+          <div class="lbl">Top-tier spoken &amp; written English</div>
+        </div>
+        <div class="kpi">
+          <div class="num">3 Years</div>
+          <div class="lbl">Licensed teacher · M.A. Special Ed.</div>
+        </div>
+      </div>
+
+      <!-- About Michael (Impression Layer) -->
+      <div class="card" style="padding:22px;border-left:4px solid var(--accent);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+          <h2 style="margin:0;">About Me</h2>
+          <button class="btn" id="copyIntroBtn">Copy Short Intro</button>
+        </div>
+        <p style="font-size:15px;color:var(--ink);line-height:1.68;margin-bottom:10px;">
+          On a normal shift, I can jump from a factory buyer worried about contamination on a production line to a fire department checking compliance gear—then switch straight to QuickBooks to check an estimate, shipping rule, and sales tax.
+        </p>
+        <p style="font-size:14.5px;color:var(--ink-soft);line-height:1.68;margin-bottom:10px;">
+          I've been selling and supporting customers since 2010, and spent three years as a licensed teacher in Vietnam breaking complicated ideas down until they clicked. When a team hands me a 29-column spreadsheet or a clunky quoting workflow, I don't just grind through it—I build something cleaner. Outside work, I built and run <a href="https://mikeastrology.com" target="_blank" rel="noopener"><strong>mikeastrology.com</strong></a>, a live site of my own born from ancient history and clear writing.
+        </p>
+        <p style="font-size:14.2px;color:var(--ink);font-weight:600;margin-bottom:16px;">
+          C2 English on calls and in writing. Real source checks instead of blindly trusting AI.
+        </p>
+
+        <div class="grid-2">
+          <div style="background:var(--accent-soft);border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);border-radius:var(--radius-sm);padding:16px;">
+            <h3 style="margin:0 0 8px;color:var(--accent-ink);">Credentials &amp; Education</h3>
+            <ul class="clean" style="margin-top:0;color:var(--ink);">
+              <li><strong>C2 Certified English</strong> — Clear, natural calls, emails, and client docs (<a href="https://drive.google.com/file/d/1QjGzkCzwprS_fpTtrIUt6BbHYDbpqKXA/view?usp=sharing" target="_blank" rel="noopener">View Certificate ↗</a>)</li>
+              <li><strong>Licensed Teacher · M.A. in Special Education</strong> — Cebu Technological University (2023) · 3 years teaching in Vietnam</li>
+              <li><strong>B.S. in Marketing Management</strong> — University of San Jose–Recoletos (2017)</li>
+            </ul>
+          </div>
+
+          <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px;">
+            <h3 style="margin:0 0 8px;">Personal Project — mikeastrology.com</h3>
+            <p style="font-size:13.8px;line-height:1.6;margin-bottom:10px;">
+              Alongside my nonprofit astrology page, <strong>mikeastrology.com</strong> (launched Nov 17, 2026) is a live full-stack website I built and maintain myself. When I say I build things, there's something real you can click and test right now.
+            </p>
+            <a class="btn" href="https://mikeastrology.com" target="_blank" rel="noopener">Visit mikeastrology.com ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tools by Role -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+          <h2 style="margin:0;">Tools I Use by Role</h2>
+          <span style="font-size:12.5px;color:var(--ink-muted);">Full verified stack across every job and build (2011–2026)</span>
+        </div>
+        <div class="grid-2">
+          <div style="background:var(--accent-soft);border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);border-radius:var(--radius-sm);padding:14px;">
+            <h3 style="font-size:13.5px;margin:0 0 7px;color:var(--accent-ink);">AI, Agents &amp; Automation</h3>
+            <div class="tags" style="margin-top:0;">
+              <span class="tag">Claude Code</span><span class="tag">OpenCode</span><span class="tag">Hermes</span><span class="tag">Google Antigravity</span><span class="tag">Cursor</span><span class="tag">MyZone</span><span class="tag">Anthropic Claude API</span><span class="tag">Gemini</span><span class="tag">ChatGPT</span><span class="tag">NotebookLM</span><span class="tag">n8n</span><span class="tag">Google Apps Script</span><span class="tag">Python</span>
+            </div>
+          </div>
+          <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;">
+            <h3 style="font-size:13.5px;margin:0 0 7px;">Web, Backend, Cloud &amp; Testing</h3>
+            <div class="tags" style="margin-top:0;">
+              <span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span><span class="tag">Node.js</span><span class="tag">FastAPI</span><span class="tag">REST APIs</span><span class="tag">Webhooks</span><span class="tag">JWT Auth</span><span class="tag">PostgreSQL</span><span class="tag">Supabase</span><span class="tag">Render</span><span class="tag">Vercel</span><span class="tag">Cloudflare</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Dodo Payments</span><span class="tag">Resend</span><span class="tag">Playwright</span><span class="tag">pytest</span><span class="tag">Chrome DevTools</span>
+            </div>
+          </div>
+          <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;">
+            <h3 style="font-size:13.5px;margin:0 0 7px;">Analytics, SEO &amp; Growth</h3>
+            <div class="tags" style="margin-top:0;">
+              <span class="tag">Google Analytics 4 (GA4)</span><span class="tag">Microsoft Clarity</span><span class="tag">Cloudflare Web Analytics</span><span class="tag">Google Search Console</span><span class="tag">Bing Webmaster Tools</span>
+            </div>
+          </div>
+          <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;">
+            <h3 style="font-size:13.5px;margin:0 0 7px;">Sales, Outbound &amp; CRM</h3>
+            <div class="tags" style="margin-top:0;">
+              <span class="tag">Apollo.io</span><span class="tag">LinkedIn Sales Navigator</span><span class="tag">GoHighLevel</span><span class="tag">Instantly.ai</span><span class="tag">Klaviyo</span><span class="tag">ContactOut</span><span class="tag">NeverBounce</span><span class="tag">Lemlist</span><span class="tag">HubSpot</span><span class="tag">Salesforce</span><span class="tag">Pipedrive</span><span class="tag">RingCentral</span>
+            </div>
+          </div>
+          <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;">
+            <h3 style="font-size:13.5px;margin:0 0 7px;">Amazon Research &amp; E-Commerce</h3>
+            <div class="tags" style="margin-top:0;">
+              <span class="tag">Helium 10</span><span class="tag">SmartScout</span><span class="tag">DataDive</span><span class="tag">Keepa</span><span class="tag">Jungle Scout</span><span class="tag">Seller Central</span><span class="tag">Ads Console</span><span class="tag">Brand Analytics</span><span class="tag">Bulk Operations</span><span class="tag">Perpetua</span><span class="tag">PacVue</span><span class="tag">Adtomic</span><span class="tag">ClickUp</span><span class="tag">Canva</span>
+            </div>
+          </div>
+          <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;">
+            <h3 style="font-size:13.5px;margin:0 0 7px;">Quoting, Ops &amp; Office</h3>
+            <div class="tags" style="margin-top:0;">
+              <span class="tag">QuickBooks Online</span><span class="tag">Bluebeam</span><span class="tag">MS Excel</span><span class="tag">Google Sheets</span><span class="tag">Trello</span><span class="tag">Microsoft Teams</span><span class="tag">Outlook</span><span class="tag">SharePoint</span><span class="tag">OneDrive</span>
+            </div>
+          </div>
+          <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;">
+            <h3 style="font-size:13.5px;margin:0 0 7px;">CSR, Healthcare &amp; Credit Repair</h3>
+            <div class="tags" style="margin-top:0;">
+              <span class="tag">Kareo</span><span class="tag">DrChrono</span><span class="tag">AdvancedMD</span><span class="tag">Athenahealth</span><span class="tag">Availity</span><span class="tag">ARIA RCM / EHR</span><span class="tag">Zoom</span><span class="tag">Credit Repair Cloud</span><span class="tag">DisputeBee</span><span class="tag">CDM</span><span class="tag">Dispute Fox</span><span class="tag">LetterStream</span><span class="tag">Metro 2 / e-OSCAR</span><span class="tag">IdentityIQ</span><span class="tag">MyFICO</span><span class="tag">SmartCredit</span>
+            </div>
+          </div>
+          <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;">
+            <h3 style="font-size:13.5px;margin:0 0 7px;">Logistics, Telecom &amp; Travel</h3>
+            <div class="tags" style="margin-top:0;">
+              <span class="tag">AS/400</span><span class="tag">TMS</span><span class="tag">GPS Tracking</span><span class="tag">EDI</span><span class="tag">Zendesk</span><span class="tag">Oracle CRM</span><span class="tag">BSS</span><span class="tag">Avaya</span><span class="tag">Cisco IP Phone</span><span class="tag">IVR</span><span class="tag">Sabre</span><span class="tag">Amadeus</span><span class="tag">Galileo</span><span class="tag">Expedia Back-Office</span><span class="tag">ACD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2>Deep Dive by Tab</h2>
+        <span>Each card opens the matching tab above with full proof, examples, and files</span>
+      </div>
+
+      <div class="grid-2">
+        <article class="card compact clickable" data-jump="sales">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+            <h3 style="margin:0 0 6px;">Sales &amp; CSR</h3>
+            <span style="font-size:12px;font-weight:700;color:var(--accent);">Open tab →</span>
+          </div>
+          <p style="margin-bottom:8px;"><strong>Highlight:</strong> $250K–$350K+ qualified pipeline across 3 B2B client accounts in one shift—plus zero missed shifts and new-hire cold-call training.</p>
+          <p style="font-size:12.8px;color:var(--ink-muted);margin:0;"><strong>Inside:</strong> Verified meetings doc, sales &amp; CSR voice clips, video walkthrough, and sales resume.</p>
+        </article>
+        <article class="card compact clickable" data-jump="amazon">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+            <h3 style="margin:0 0 6px;">Amazon Research</h3>
+            <span style="font-size:12px;font-weight:700;color:var(--accent);">Open tab →</span>
+          </div>
+          <p style="margin-bottom:8px;"><strong>Highlight:</strong> Turned a full week of 29-column brand mining (Helium 10 + SmartScout) into a few hours with Google Apps Script—Jan to Apr 2026.</p>
+          <p style="font-size:12.8px;color:var(--ink-muted);margin:0;"><strong>Inside:</strong> Interactive Brand Fit Scorer, honest scope notes, sample PDFs, and sourcing sheet.</p>
+        </article>
+        <article class="card compact clickable" data-jump="ops">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+            <h3 style="margin:0 0 6px;">Ops &amp; AI Systems</h3>
+            <span style="font-size:12px;font-weight:700;color:var(--accent);">Open tab →</span>
+          </div>
+          <p style="margin-bottom:8px;"><strong>Highlight:</strong> Built a 3-tab Quote, PO &amp; Tax Desk in the browser plus an automatic Excel pricebook updater for B2B industrial safety equipment.</p>
+          <p style="font-size:12.8px;color:var(--ink-muted);margin:0;"><strong>Inside:</strong> Interactive Quote &amp; Tax Preview, workflow steps, and 3 real times I caught AI wrong.</p>
+        </article>
+        <article class="card compact clickable" data-jump="timeline">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+            <h3 style="margin:0 0 6px;">Work History</h3>
+            <span style="font-size:12px;font-weight:700;color:var(--accent);">Open tab →</span>
+          </div>
+          <p style="margin-bottom:8px;"><strong>Highlight:</strong> Every chapter from 2011 to today—B2B sales, healthcare, credit repair, logistics, call quality assurance, and teaching.</p>
+          <p style="font-size:12.8px;color:var(--ink-muted);margin:0;"><strong>Inside:</strong> Filterable freelance/VA specialties and the complete dated career timeline.</p>
+        </article>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <p style="font-size:13.5px;color:var(--ink-muted);margin:0;">
+          <strong>Privacy note:</strong> Confidential company names, client lists, and real pricing from my current job are left out of this public portfolio (referred to simply as <strong>B2B Industrial Safety Equipment</strong>). Interactive examples use sample numbers only.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== SALES & CSR ===================== -->
+    <section id="view-sales" class="view">
+      <div class="card">
+        <h2>Full-Funnel B2B Sales &amp; CSR</h2>
+        <p>In sales and customer-facing roles since 2010—covering cold outbound, lead gen, appointment setting, closing, account retention, and call quality assurance.</p>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="card compact" style="background:var(--surface-2);">
+            <h3>Synapse Manufacturing (May 2026 – Present)</h3>
+            <ul class="clean">
+              <li>Ran <strong>3 separate B2B client accounts in the same shift</strong>—switching buyer profiles, industries, and pitches call to call:
+                <br />• <strong>Mesutronic:</strong> industrial metal &amp; X-ray inspection systems
+                <br />• <strong>FireTech Supplies:</strong> SCBA flow-testing &amp; respirator compliance hardware
+                <br />• <strong>QSD Curtains:</strong> commercial stage rigging &amp; industrial partitions</li>
+              <li>Generated an estimated <strong>$250K–$350K+ in qualified pipeline</strong> across booked meetings, demos held, and RFQs in ~5 months.</li>
+              <li>Zero missed shifts; helps train new hires on cold calling.</li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
+              <a class="btn primary" href="https://docs.google.com/document/d/1Ql_IhbQgCLkOQGKZBj5DORDRcEdJLMMG/edit" target="_blank" rel="noopener">Verified Meetings &amp; RFQs ↗</a>
+              <a class="btn" href="https://drive.google.com/file/d/1j-RfBhTTiFoqYL2qZJTQ4REqkDAqpNLE/view?usp=sharing" target="_blank" rel="noopener">Sales Video ↗</a>
+              <a class="btn" href="https://drive.google.com/file/d/1D4bg2a6YvAOwzlH8VKmM4X2afy2fUcrK/view?usp=sharing" target="_blank" rel="noopener">Voice A ↗</a>
+              <a class="btn" href="https://voca.ro/1hHFbeHcuuYZ" target="_blank" rel="noopener">Voice B ↗</a>
+              <a class="btn" href="https://voca.ro/1eKaoTKGep7E" target="_blank" rel="noopener">Voice C ↗</a>
+            </div>
+          </div>
+          <div class="card compact" style="background:var(--surface-2);">
+            <h3>Earlier Sales, Insurance &amp; CSR Highlights</h3>
+            <ul class="clean">
+              <li><strong>Wing Agency (Jan 2025 – Present):</strong> Appointment setting &amp; sales with lead research automation (Apollo.io, APIs, Python).
+                <span style="display:inline-flex;gap:6px;margin-left:4px;vertical-align:middle;"><a href="https://drive.google.com/file/d/1z_2c9gAcslwk8Pf34slfGG67xswcfRO3/view?usp=sharing" target="_blank" rel="noopener"><strong>Video ↗</strong></a> · <a href="https://drive.google.com/file/d/12BCjqqSzE6Ls_JzUUbA6nm4G4nPMI6HK/view?usp=sharing" target="_blank" rel="noopener"><strong>Audio ↗</strong></a></span>
+              </li>
+              <li><strong>Credit Repair (Gravity BPO / Lexington Law):</strong> Closed warm leads, Metro 2 / e-OSCAR disputes, FCRA/CROA/FDCPA compliance.</li>
+              <li><strong>Medical Software (CompuGroup Medical):</strong> B2B appointment setting for ARIA RCM &amp; EHR solutions.</li>
+              <li><strong>Solar (TIR Board):</strong> Outbound appointment setting and tracking.</li>
+              <li><strong>AXA (Licensed Advisor):</strong> Closed in-person insurance and financial planning proposals.</li>
+              <li><strong>CSR &amp; QA:</strong> Healthcare (UnitedHealth, Nomi Health), logistics (EXL/Reddaway), telecom (Accenture), travel (Aegis/Expedia), and call QA (Contact Solutions).</li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
+              <a class="btn" href="https://drive.google.com/file/d/1Z-1gLeddV71vlYMGmKNupVK1gIOSxmGw/view?usp=sharing" target="_blank" rel="noopener">CSR Audio ↗</a>
+              <a class="btn" href="https://drive.google.com/file/d/17z4CW5LzqOrKXABzwCRQwk4IeMZXQ_GQ/view?usp=sharing" target="_blank" rel="noopener">Sales &amp; CSR Resume ↗</a>
+              <a class="btn" href="https://drive.google.com/file/d/1m5JMXuL9v3jRwjK7Mu_l3XX8IXsyqQDy/view?usp=sharing" target="_blank" rel="noopener">CSR Cover Letter ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">Apollo.io</span>
+          <span class="tag">Sales Navigator</span>
+          <span class="tag">GoHighLevel</span>
+          <span class="tag">Instantly.ai</span>
+          <span class="tag">Klaviyo</span>
+          <span class="tag">ContactOut</span>
+          <span class="tag">NeverBounce</span>
+          <span class="tag">Lemlist</span>
+          <span class="tag">HubSpot</span>
+          <span class="tag">Salesforce</span>
+          <span class="tag">Pipedrive</span>
+          <span class="tag">n8n</span>
+          <span class="tag">RingCentral</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Sales &amp; Voice Proof</h2>
+        <div class="res-grid">
+          <div class="res-item">
+            <div><div class="title">Verified Meetings &amp; RFQs</div><div class="meta">Google Doc proof log</div></div>
+            <a class="btn" href="https://docs.google.com/document/d/1Ql_IhbQgCLkOQGKZBj5DORDRcEdJLMMG/edit" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item">
+            <div><div class="title">Sales Experience Video</div><div class="meta">MP4 walkthrough</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1j-RfBhTTiFoqYL2qZJTQ4REqkDAqpNLE/view?usp=sharing" target="_blank" rel="noopener">Watch ↗</a>
+          </div>
+          <div class="res-item">
+            <div><div class="title">Sales Voice Recording</div><div class="meta">MP3 sample A</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1D4bg2a6YvAOwzlH8VKmM4X2afy2fUcrK/view?usp=sharing" target="_blank" rel="noopener">Listen ↗</a>
+          </div>
+          <div class="res-item">
+            <div><div class="title">CSR Voice Recording</div><div class="meta">MP3 sample</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1Z-1gLeddV71vlYMGmKNupVK1gIOSxmGw/view?usp=sharing" target="_blank" rel="noopener">Listen ↗</a>
+          </div>
+          <div class="res-item">
+            <div><div class="title">Voice Sample B &amp; C</div><div class="meta">Vocaroo quick clips</div></div>
+            <div style="display:flex;gap:6px;">
+              <a class="btn" href="https://voca.ro/1hHFbeHcuuYZ" target="_blank" rel="noopener">B ↗</a>
+              <a class="btn" href="https://voca.ro/1eKaoTKGep7E" target="_blank" rel="noopener">C ↗</a>
+            </div>
+          </div>
+          <div class="res-item">
+            <div><div class="title">Wing Agency — Video &amp; Audio</div><div class="meta">wing.mp4 &amp; wing_audio.mp3</div></div>
+            <div style="display:flex;gap:6px;">
+              <a class="btn" href="https://drive.google.com/file/d/1z_2c9gAcslwk8Pf34slfGG67xswcfRO3/view?usp=sharing" target="_blank" rel="noopener">Video ↗</a>
+              <a class="btn" href="https://drive.google.com/file/d/12BCjqqSzE6Ls_JzUUbA6nm4G4nPMI6HK/view?usp=sharing" target="_blank" rel="noopener">Audio ↗</a>
+            </div>
+          </div>
+          <div class="res-item">
+            <div><div class="title">Sales / CSR Resume &amp; Letter</div><div class="meta">PDF files</div></div>
+            <div style="display:flex;gap:6px;">
+              <a class="btn" href="https://drive.google.com/file/d/17z4CW5LzqOrKXABzwCRQwk4IeMZXQ_GQ/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
+              <a class="btn" href="https://drive.google.com/file/d/1m5JMXuL9v3jRwjK7Mu_l3XX8IXsyqQDy/view?usp=sharing" target="_blank" rel="noopener">Letter ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== AMAZON RESEARCH ===================== -->
+    <section id="view-amazon" class="view">
+      <div class="card">
+        <h2>Amazon Brand Research, Qualification &amp; Sheets Automation</h2>
+        <p>
+          During a 4-month agency role (<strong>Jan 2026 – Apr 2026</strong>), I was hired for sales and took over heavy pre-outreach data work—mining mid-size brands with <strong>Helium 10</strong> and <strong>SmartScout</strong> and populating a <strong>29-column qualification sheet</strong> (monthly revenue fit around $30K–$100K, margins, reviews, and scoring). Using a tighter filtering method plus <strong>Google Apps Script</strong>, I cut a full week of manual brand mining down to a few hours in a single day.
+        </p>
+
+        <div class="scope-grid">
+          <div class="scope-box strong">
+            <h4>Strong Hands-On Experience</h4>
+            <ul>
+              <li>Brand mining &amp; competitor qualification (Helium 10, SmartScout)</li>
+              <li>29-column Excel / Google Sheets scoring &amp; margin checks</li>
+              <li>Google Apps Script automation &amp; Python rule-based scripts</li>
+              <li>Structured keyword-grouping frameworks &amp; outreach prep</li>
+            </ul>
+          </div>
+          <div class="scope-box limit">
+            <h4>Honest Scope Limit</h4>
+            <ul>
+              <li>My Amazon PPC exposure is research, SOPs, and Python rule logic—not managing live Seller Central ad spend day to day.</li>
+              <li>No claim of FBA/FBM/WFS account-health recovery, Keepa/SellerAmp arbitrage speed, or FDA/CE/ISO regulatory filings.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Demo 1: Brand Fit Mini-Scorer -->
+        <div class="demo-panel">
+          <span class="demo-badge">Interactive Example · Sample Data</span>
+          <h3 style="margin:0 0 4px;">Amazon Brand Fit Scorer</h3>
+          <p style="font-size:13px;margin-bottom:10px;">Quick example of how I turn spreadsheet rules into instant Pass / Watch / Fit calls (sample numbers only—no real client data).</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="amzRev">Est. Monthly Revenue ($)</label>
+              <input id="amzRev" type="number" min="0" step="1000" value="65000" />
+            </div>
+            <div class="field">
+              <label for="amzMargin">Est. Gross Margin (%)</label>
+              <input id="amzMargin" type="number" min="0" max="100" step="1" value="34" />
+            </div>
+            <div class="field">
+              <label for="amzRating">Avg. Review Rating</label>
+              <input id="amzRating" type="number" min="1" max="5" step="0.1" value="4.4" />
+            </div>
+            <div class="field">
+              <label for="amzReviews">Review Count</label>
+              <input id="amzReviews" type="number" min="0" step="10" value="280" />
+            </div>
+          </div>
+          <div class="demo-result" id="amzResult">
+            <div>
+              <div style="font-weight:700;font-size:14.5px;" id="amzScoreText">Score: 100 / 100</div>
+              <div style="font-size:13px;color:var(--ink-soft);" id="amzReasonText">Checks out across sample revenue, margin, and review rules.</div>
+            </div>
+            <span class="verdict-pill verdict-good" id="amzVerdict">Strong Fit</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Amazon / OA / PPC Sample Files</h2>
+        <div class="res-grid">
+          <div class="res-item">
+            <div><div class="title">PPC Focused Resume</div><div class="meta">ppc_focused_resume_may_2026.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1saxhJOe-XwrZ-Kj3RPVrsXaSS2ec_s2b/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item">
+            <div><div class="title">PPC Portfolio PDF</div><div class="meta">Portfolio_ppc.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1YpnCTPy2lcy-oAZdHHmdlE5IP5TRzYng/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item">
+            <div><div class="title">PPC Overview PDF</div><div class="meta">ppc.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1bQFNRHM3YG-iLeyXBsKHHv_gcL_HUJrh/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item">
+            <div><div class="title">PPC Walkthrough Video</div><div class="meta">ppc.mp4</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1SkTerLPDjhqdcSl776lHnvr_UtWhHJ1U/view?usp=sharing" target="_blank" rel="noopener">Watch ↗</a>
+          </div>
+          <div class="res-item">
+            <div><div class="title">Amazon OA Sample Report</div><div class="meta">Amazon_OA_Sample_Report.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1aEABw74Ic6J1U1tJ2mU5PAZCrsOC4Aso/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item">
+            <div><div class="title">OA Sample Sourcing Sheet</div><div class="meta">Amazon_OA_Sample_Sourcing_Sheet.xlsx</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1ar9CTp5iJjEwkH7NnsSsQaW1-2MtPdUo/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== OPS & AI SYSTEMS ===================== -->
+    <section id="view-ops" class="view">
+      <div class="card">
+        <h2>Sales Support, Quoting Ops &amp; AI Systems</h2>
+        <p>
+          Currently supporting a <strong>B2B Industrial Safety Equipment</strong> team (Nov 2026 – Present — company &amp; client names withheld for confidentiality). To speed up daily quoting and reduce mistakes, I built an easy-to-use <strong>3-tab Quote &amp; Order Desk</strong> that runs right in a web browser, plus an automatic <strong>Excel pricebook updater</strong>—work that earned me internal AI workflow assignments.
+        </p>
+
+        <div class="steps-bar">
+          <div class="step-box">
+            <div class="sn">Step 1</div>
+            <div class="st">Takeoffs &amp; BOMs</div>
+            <div class="sd">Bluebeam aerial markups, Excel takeoff sheets, rounding &amp; SKU matching.</div>
+          </div>
+          <div class="step-box">
+            <div class="sn">Step 2</div>
+            <div class="st">QBO Estimates</div>
+            <div class="sd">Line-item quotes, updated pricebooks, shipping &amp; multi-state tax checks.</div>
+          </div>
+          <div class="step-box">
+            <div class="sn">Step 3</div>
+            <div class="st">PO &amp; Tracking</div>
+            <div class="sd">Customer PO checks, vendor POs, Sales Tracking sheets &amp; shipping emails.</div>
+          </div>
+          <div class="step-box">
+            <div class="sn">Step 4</div>
+            <div class="st">Vault &amp; QA</div>
+            <div class="sd">50-state tax directory, searchable pricebook &amp; "live rules vs. old manuals."</div>
+          </div>
+        </div>
+
+        <div class="tags">
+          <span class="tag">QuickBooks Online</span>
+          <span class="tag">Bluebeam</span>
+          <span class="tag">Excel Calculators</span>
+          <span class="tag">Custom Browser Tools</span>
+          <span class="tag">Spreadsheet Automation</span>
+          <span class="tag">Python</span>
+          <span class="tag">HubSpot</span>
+          <span class="tag">Trello</span>
+          <span class="tag">Teams &amp; Outlook</span>
+          <span class="tag">SharePoint / OneDrive</span>
+          <span class="tag">Claude Code</span>
+          <span class="tag">OpenCode</span>
+          <span class="tag">Hermes</span>
+          <span class="tag">Google Antigravity</span>
+          <span class="tag">Cursor</span>
+          <span class="tag">MyZone</span>
+          <span class="tag">n8n</span>
+          <span class="tag">Gemini &amp; NotebookLM</span>
+        </div>
+
+        <div class="scope-grid">
+          <div class="scope-box strong">
+            <h4>Strong Hands-On Experience</h4>
+            <ul>
+              <li>QBO quoting, line-item estimates, POs, tracking &amp; tax checks</li>
+              <li>Reconciling takeoffs vs. QBO vs. live pricebooks</li>
+              <li>Building practical internal HTML/Python/Apps Script tools</li>
+              <li>Multi-agent AI workflows with human review gates &amp; source checks</li>
+            </ul>
+          </div>
+          <div class="scope-box limit">
+            <h4>Honest Scope Limit</h4>
+            <ul>
+              <li>Not 3+ years closing full monthly accounting books or P&amp;L/balance sheets.</li>
+              <li>Not container importing, freight forwarding, or customs brokerage.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Demo 2: Sample Estimate Toggle -->
+        <div class="demo-panel">
+          <span class="demo-badge">Interactive Example · Sample Quote</span>
+          <h3 style="margin:0 0 4px;">Sample Quote &amp; Tax Preview</h3>
+          <p style="font-size:13px;margin-bottom:8px;">Simplified preview of the quote-check workflow—toggle markup, shipping, or tax-exempt status to see totals update instantly.</p>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="qMarkup" /> Show +15% markup</label>
+            <label><input type="checkbox" id="qShip" checked /> Include flat shipping ($120)</label>
+            <label><input type="checkbox" id="qTaxExempt" /> Tax-exempt reseller cert</label>
+            <label>Tax rate:
+              <select id="qTaxRate" style="width:auto;padding:4px 8px;border-radius:6px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);">
+                <option value="0.08">8.0%</option>
+                <option value="0.065">6.5%</option>
+                <option value="0.0925">9.25%</option>
+                <option value="0">0.0% (Tax-free / out of state)</option>
+              </select>
+            </label>
+          </div>
+          <table class="mini">
+            <thead>
+              <tr><th>Demo SKU</th><th>Item Description</th><th class="num">Qty</th><th class="num">Unit</th><th class="num">Line Total</th></tr>
+            </thead>
+            <tbody id="qBody"></tbody>
+          </table>
+          <div style="display:flex;justify-content:flex-end;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:13.5px;font-variant-numeric:tabular-nums;" id="qTotals"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3 Real Times AI Was Wrong — And How I Caught It</h2>
+        <p>Click each card to expand. This is how I keep AI output reliable on real business tasks.</p>
+
+        <details class="acc">
+          <summary>1. Quoting &amp; Policy Check — Outdated SKUs &amp; Unrequested Add-Ons</summary>
+          <div class="acc-body">
+            Cross-checked AI-generated quote outputs against live Excel takeoffs and updated pricebooks. Caught wrong and outdated part numbers, price mismatches, and default add-on items that company policy explicitly says <strong>not</strong> to include unless requested. Fixed before the quote ever reached QBO or the customer.
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>2. Source-Doc Verification — Manufacturer Brochure Page 4</summary>
+          <div class="acc-body">
+            When an AI study notebook claimed supplier documentation did not compare two overhead track systems, I went straight back to the actual manufacturer PDF brochure instead of taking the summary at face value—and found the exact comparison table on <strong>page 4</strong>.
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>3. Permissions &amp; Safety Gate — Holding an Unreviewed Send</summary>
+          <div class="acc-body">
+            Caught an AI assistant assuming a standard Member account could download files from an Admin-only panel and pushing to send an unreviewed safety-critical checklist to leadership. Held the send, documented the real permission blockers clearly, and routed human technical review first.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== VA & TIMELINE ===================== -->
+    <section id="view-timeline" class="view">
+      <div class="card">
+        <h2>Freelance &amp; Virtual Assistant Experience (2018 – Present)</h2>
+        <p>Remote freelance and project-based work grouped by specialty—covering sales, credit repair, medical billing, and Amazon research.</p>
+
+        <div class="chip-bar" id="vaFilters">
+          <button class="chip active" data-va="all">All Lanes</button>
+          <button class="chip" data-va="sales">Sales &amp; Lead Gen</button>
+          <button class="chip" data-va="credit">Credit Repair</button>
+          <button class="chip" data-va="medical">Medical Billing &amp; Coding</button>
+          <button class="chip" data-va="amazon">Amazon Research</button>
+        </div>
+
+        <div class="grid-2" id="vaGrid">
+          <div class="card compact va-card" data-lane="sales" style="background:var(--surface-2);">
+            <h3>Sales &amp; Lead Generation</h3>
+            <ul class="clean">
+              <li>Drove ~40% conversion lift; ranked Top 1–2 in a 10-person team via clean data &amp; decision-maker targeting.</li>
+              <li>Built GPT-assisted research &amp; personalization workflows to speed up outreach drafting.</li>
+              <li>Tracked response rates, meetings booked, and pipeline movement across CRMs.</li>
+            </ul>
+            <div class="tags"><span class="tag">Apollo.io</span><span class="tag">Sales Navigator</span><span class="tag">GoHighLevel</span><span class="tag">Lemlist</span><span class="tag">HubSpot</span><span class="tag">Pipedrive</span></div>
+          </div>
+
+          <div class="card compact va-card" data-lane="credit" style="background:var(--surface-2);">
+            <h3>Credit Repair Specialist</h3>
+            <ul class="clean">
+              <li>Ran 3-bureau credit sweeps and factual dispute workflows (Experian, Equifax, TransUnion).</li>
+              <li>Submitted disputes via LetterStream, CFPB/FTC complaints, and AG/BBB escalations.</li>
+              <li>Managed 15–30 day client updates, tracking, deletion verification, and reporting.</li>
+            </ul>
+            <div class="tags"><span class="tag">Credit Repair Cloud</span><span class="tag">DisputeBee</span><span class="tag">CDM</span><span class="tag">IdentityIQ</span><span class="tag">MyFICO</span><span class="tag">LetterStream</span></div>
+          </div>
+
+          <div class="card compact va-card" data-lane="medical" style="background:var(--surface-2);">
+            <h3>Medical Billing &amp; Coding VA</h3>
+            <ul class="clean">
+              <li>Handled patient scheduling, insurance verification, and pre-authorizations.</li>
+              <li>Entered claims, followed up on rejections, and maintained EMR accuracy.</li>
+              <li>Bridged communication cleanly between patients, providers, and insurers.</li>
+            </ul>
+            <div class="tags"><span class="tag">Kareo</span><span class="tag">AdvancedMD</span><span class="tag">DrChrono</span><span class="tag">Athenahealth</span><span class="tag">Availity</span><span class="tag">Zoom</span></div>
+          </div>
+
+          <div class="card compact va-card" data-lane="amazon" style="background:var(--surface-2);">
+            <h3>Amazon Brand Research &amp; Automation</h3>
+            <div class="tl-date" style="margin-bottom:6px;">Jan 2026 – Apr 2026 (4 months)</div>
+            <ul class="clean">
+              <li>Mined mid-size brands ($30K–$100K/mo fit) with Helium 10 &amp; SmartScout.</li>
+              <li>Automated 29-column margin/review qualification sheets via Google Apps Script.</li>
+              <li>Translated keyword-grouping and decision logic into Python scripts.</li>
+            </ul>
+            <div class="tags"><span class="tag">Helium 10</span><span class="tag">SmartScout</span><span class="tag">Google Apps Script</span><span class="tag">Python</span><span class="tag">Sheets</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Dated Employment &amp; Project Timeline</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">Nov 2026 – Present</div>
+            <div class="tl-role">Sales Support &amp; AI Operations — B2B Industrial Safety Equipment (Private)</div>
+            <div class="tl-desc">QuickBooks Online quotes/estimates &amp; multi-state tax checks, Bluebeam aerial markups &amp; takeoffs, PO/tracking ops, custom browser Quote &amp; Order Desk, Python Excel pricebook updater, NotebookLM &amp; Gemini.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Launched Nov 17, 2026</div>
+            <div class="tl-role">Independent Web &amp; AI Build — mikeastrology.com</div>
+            <div class="tl-desc">Full-stack website and content built and maintained independently (Next.js, React, TypeScript, FastAPI, PostgreSQL/Supabase, Render, Cloudflare, Dodo Payments, Resend, GA4, Clarity, Playwright, pytest).</div>
+            <div style="margin-top:6px;"><a class="btn" style="padding:4px 9px;font-size:12px;" href="https://mikeastrology.com" target="_blank" rel="noopener">Visit Site ↗</a></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">May 2026 – Present</div>
+            <div class="tl-role">B2B Outbound Sales &amp; Account Development — Synapse Manufacturing</div>
+            <div class="tl-desc">Three client accounts in one shift (Mesutronic, FireTech Supplies, QSD Curtains); est. $250K–$350K+ pipeline; new-hire cold-call training. Stack: GoHighLevel, Apollo.io, Sales Navigator, HubSpot, Instantly.ai, Klaviyo, ContactOut, NeverBounce, n8n, Apps Script, Python.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+              <a class="btn" style="padding:4px 9px;font-size:12px;" href="https://docs.google.com/document/d/1Ql_IhbQgCLkOQGKZBj5DORDRcEdJLMMG/edit" target="_blank" rel="noopener">Verified Meetings &amp; RFQs ↗</a>
+              <a class="btn" style="padding:4px 9px;font-size:12px;" href="https://drive.google.com/file/d/1j-RfBhTTiFoqYL2qZJTQ4REqkDAqpNLE/view?usp=sharing" target="_blank" rel="noopener">Sales Video ↗</a>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Jan 2026 – Apr 2026</div>
+            <div class="tl-role">Amazon Brand Research &amp; Data Automation — Amazon PPC Agency (4 months)</div>
+            <div class="tl-desc">Helium 10 &amp; SmartScout brand mining, 29-column margin/review scoring sheets, Google Apps Script automation, and Python decision rules.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+              <a class="btn" style="padding:4px 9px;font-size:12px;" href="https://drive.google.com/file/d/1YpnCTPy2lcy-oAZdHHmdlE5IP5TRzYng/view?usp=sharing" target="_blank" rel="noopener">PPC Portfolio ↗</a>
+              <a class="btn" style="padding:4px 9px;font-size:12px;" href="https://drive.google.com/file/d/1aEABw74Ic6J1U1tJ2mU5PAZCrsOC4Aso/view?usp=sharing" target="_blank" rel="noopener">OA Sample Report ↗</a>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Jan 2025 – Present</div>
+            <div class="tl-role">Appointment Setter / Sales — Wing Agency</div>
+            <div class="tl-desc">Outbound appointment setting and lead-research automation using Apollo.io, APIs, and Python.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+              <a class="btn" style="padding:4px 9px;font-size:12px;" href="https://drive.google.com/file/d/1z_2c9gAcslwk8Pf34slfGG67xswcfRO3/view?usp=sharing" target="_blank" rel="noopener">Wing Video ↗</a>
+              <a class="btn" style="padding:4px 9px;font-size:12px;" href="https://drive.google.com/file/d/12BCjqqSzE6Ls_JzUUbA6nm4G4nPMI6HK/view?usp=sharing" target="_blank" rel="noopener">Wing Audio ↗</a>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2022 – Present</div>
+            <div class="tl-role">Licensed Teacher (M.A. in Special Education) — Vietnam Language Center</div>
+            <div class="tl-desc">3 years of teaching experience (4 hrs/day schedule); licensed educator with strong structure, patience, and C2-certified English communication.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Freelance</div>
+            <div class="tl-role">B2B Appointment Setting — CompuGroup Medical &amp; TIR Board</div>
+            <div class="tl-desc">CompuGroup Medical (ARIA RCM &amp; EHR, Apollo.io, HubSpot) and TIR Board (outbound solar appointments, dialer, Sheets/Excel).</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Jul 2021 – Jan 2022</div>
+            <div class="tl-role">Medical Account Specialist (CSR / Medical VA) — Nomi Health</div>
+            <div class="tl-desc">Scheduling, insurance verification, billing coordination, and patient account support. Tools: Kareo, DrChrono, AdvancedMD, Athenahealth, Availity, HubSpot, Salesforce, RingCentral, Zoom.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Jul 2019 – Jun 2021</div>
+            <div class="tl-role">Customer Service Representative — UnitedHealth Group</div>
+            <div class="tl-desc">Insurance claims, coverage disputes, and medical billing &amp; coding training.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2018 – Jun 2019</div>
+            <div class="tl-role">Credit Repair Specialist / Closer — Lexington Law (Gravity BPO)</div>
+            <div class="tl-desc">Dispute letters, case management, FCRA/CROA/FDCPA compliance, Metro 2 / e-OSCAR flows. Tools: Credit Repair Cloud, DisputeBee, CDM, LetterStream, dialer, Google Sheets.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Jan 2017 – Feb 2018</div>
+            <div class="tl-role">Logistics &amp; Supply Chain Coordinator — EXL (Reddaway Logistics)</div>
+            <div class="tl-desc">Managed shipments, delivery tracking, and real-time issue resolution. Tools: AS/400, TMS, GPS Tracking, EDI, MS Excel, ClickUp.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Aug 2015 – Dec 2016</div>
+            <div class="tl-role">Quality Analyst — Contact Solutions</div>
+            <div class="tl-desc">Monitored call performance, delivered coaching feedback, and enforced quality/compliance.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Apr 2014 – Jul 2015</div>
+            <div class="tl-role">Telecom &amp; Tech Support Specialist (Tier 1 &amp; 2) — Accenture (Virgin Mobile UK)</div>
+            <div class="tl-desc">Billing and tech support. Tools: Zendesk, Oracle CRM, BSS billing systems, Avaya, Cisco IP Phone, IVR.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Jan 2011 – Jan 2014</div>
+            <div class="tl-role">Travel &amp; Hospitality Specialist — Aegis (Expedia Account)</div>
+            <div class="tl-desc">Bookings, itinerary changes, fare quotes, and customer service. Tools: Sabre, Amadeus, Galileo, Expedia Back-Office, ACD.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Prior</div>
+            <div class="tl-role">Licensed Financial Advisor — AXA</div>
+            <div class="tl-desc">In-person financial planning and insurance/investment proposals.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SETUP & FILES ===================== -->
+    <section id="view-files" class="view">
+      <div class="card">
+        <h2>Master File Library (All Public Files)</h2>
+        <p>One complete master list of every public resume, proof log, audio/video sample, certificate, and setup doc—also linked directly inside the matching job cards.</p>
+
+        <div class="chip-bar" id="fileFilters">
+          <button class="chip active" data-file="all">All Files</button>
+          <button class="chip" data-file="resume">Resumes &amp; Docs</button>
+          <button class="chip" data-file="media">Voice &amp; Video</button>
+          <button class="chip" data-file="amazon">Amazon / OA</button>
+          <button class="chip" data-file="setup">Setup &amp; Certs</button>
+          <button class="chip" data-file="web">Web Links</button>
+        </div>
+
+        <div class="res-grid" id="fileGrid">
+          <div class="res-item file-card" data-cat="resume">
+            <div><div class="title">Full Resume</div><div class="meta">lakshmi28 (1) (1).pdf · Complete history</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1uLfPtck0IAOiebFqSb4FUjj276s43u2W/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="resume">
+            <div><div class="title">Sales &amp; CSR Resume</div><div class="meta">csr_sales_focused_resume4.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/17z4CW5LzqOrKXABzwCRQwk4IeMZXQ_GQ/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="resume">
+            <div><div class="title">Sales &amp; CSR Resume (Previous v3)</div><div class="meta">csr_sales_focused_resume3.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1Gi32rp3ZFiLwSAxxdw3EHjv2IFI5WTGs/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="resume">
+            <div><div class="title">CSR Cover Letter</div><div class="meta">csr_letter.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1m5JMXuL9v3jRwjK7Mu_l3XX8IXsyqQDy/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="resume">
+            <div><div class="title">PPC Focused Resume</div><div class="meta">ppc_focused_resume_may_2026.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1saxhJOe-XwrZ-Kj3RPVrsXaSS2ec_s2b/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="resume">
+            <div><div class="title">Verified Meetings &amp; RFQs</div><div class="meta">Google Doc · Synapse proof log</div></div>
+            <a class="btn" href="https://docs.google.com/document/d/1Ql_IhbQgCLkOQGKZBj5DORDRcEdJLMMG/edit" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+
+          <div class="res-item file-card" data-cat="media">
+            <div><div class="title">Sales Experience Video</div><div class="meta">sales experience video.mp4</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1j-RfBhTTiFoqYL2qZJTQ4REqkDAqpNLE/view?usp=sharing" target="_blank" rel="noopener">Watch ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="media">
+            <div><div class="title">Sales Voice Recording</div><div class="meta">SALES EXPERIENCE VOICE RECORDING.mp3</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1D4bg2a6YvAOwzlH8VKmM4X2afy2fUcrK/view?usp=sharing" target="_blank" rel="noopener">Listen ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="media">
+            <div><div class="title">CSR Experience Audio</div><div class="meta">CSR_EXPERIENCE.mp3</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1Z-1gLeddV71vlYMGmKNupVK1gIOSxmGw/view?usp=sharing" target="_blank" rel="noopener">Listen ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="media">
+            <div><div class="title">Wing Agency Video</div><div class="meta">wing.mp4 · Sales &amp; appointment setting</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1z_2c9gAcslwk8Pf34slfGG67xswcfRO3/view?usp=sharing" target="_blank" rel="noopener">Watch ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="media">
+            <div><div class="title">Wing Agency Audio</div><div class="meta">wing_audio.mp3 · Sales &amp; appointment setting</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/12BCjqqSzE6Ls_JzUUbA6nm4G4nPMI6HK/view?usp=sharing" target="_blank" rel="noopener">Listen ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="media">
+            <div><div class="title">Visionary Solutions Video</div><div class="meta">Visionary Solutions .mp4</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1OdoI96TVtYUfZAc5RUUA1Tz_kzwZSR_E/view?usp=sharing" target="_blank" rel="noopener">Watch ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="media">
+            <div><div class="title">Voice Sample B &amp; C</div><div class="meta">Vocaroo clips</div></div>
+            <div style="display:flex;gap:6px;">
+              <a class="btn" href="https://voca.ro/1hHFbeHcuuYZ" target="_blank" rel="noopener">B ↗</a>
+              <a class="btn" href="https://voca.ro/1eKaoTKGep7E" target="_blank" rel="noopener">C ↗</a>
+            </div>
+          </div>
+
+          <div class="res-item file-card" data-cat="amazon">
+            <div><div class="title">PPC Portfolio PDF</div><div class="meta">Portfolio_ppc.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1YpnCTPy2lcy-oAZdHHmdlE5IP5TRzYng/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="amazon">
+            <div><div class="title">PPC PDF</div><div class="meta">ppc.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1bQFNRHM3YG-iLeyXBsKHHv_gcL_HUJrh/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="amazon">
+            <div><div class="title">PPC Video Walkthrough</div><div class="meta">ppc.mp4</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1SkTerLPDjhqdcSl776lHnvr_UtWhHJ1U/view?usp=sharing" target="_blank" rel="noopener">Watch ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="amazon">
+            <div><div class="title">Amazon OA Sample Report</div><div class="meta">Amazon_OA_Sample_Report.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1aEABw74Ic6J1U1tJ2mU5PAZCrsOC4Aso/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="amazon">
+            <div><div class="title">OA Sample Sourcing Sheet</div><div class="meta">Amazon_OA_Sample_Sourcing_Sheet.xlsx</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1ar9CTp5iJjEwkH7NnsSsQaW1-2MtPdUo/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+
+          <div class="res-item file-card" data-cat="setup">
+            <div><div class="title">Workstation Setup</div><div class="meta">WORKSTATION.2026.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1AdOHgbp3D3WYqLupresbihxXmaVDmzc_/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="setup">
+            <div><div class="title">Internet Speed Test</div><div class="meta">SPEEDTTEST.2026.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1IfD5nZH6sUKvmAdqH9tOBjtqTFTbVhSl/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="setup">
+            <div><div class="title">Typing Speed Test (48 WPM)</div><div class="meta">typing test_48_wpm.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1P5PQcHztyQ2HC4syVxdoeU4FPpyWjT9Z/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="setup">
+            <div><div class="title">Computer / Device Specs</div><div class="meta">DEVICE_SPECS.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1d8-pKmLQIbW89XtVSy84y0-gYK46V8LX/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="setup">
+            <div><div class="title">DISC Personality Profile</div><div class="meta">mike_disc.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/19VfmtYbXdlDUrzTotP2XFhvqvVZFZ4km/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="setup">
+            <div><div class="title">C2 EnglishScore Certificate</div><div class="meta">Core English certificate PDF</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1QjGzkCzwprS_fpTtrIUt6BbHYDbpqKXA/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="setup">
+            <div><div class="title">EnglishScore Certificate (Full)</div><div class="meta">Copy of EnglishScore_Certificate.pdf</div></div>
+            <a class="btn" href="https://drive.google.com/file/d/1GSCTH7QZPApE0j6ilhPoH65I69UjnTp7/view?usp=sharing" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+
+          <div class="res-item file-card" data-cat="web">
+            <div><div class="title">LinkedIn Profile</div><div class="meta">michael-septimo28</div></div>
+            <a class="btn" href="https://www.linkedin.com/in/michael-septimo28" target="_blank" rel="noopener">Visit ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="web">
+            <div><div class="title">Canva Portfolio</div><div class="meta">lakshmi28.my.canva.site</div></div>
+            <a class="btn" href="https://lakshmi28.my.canva.site/" target="_blank" rel="noopener">Visit ↗</a>
+          </div>
+          <div class="res-item file-card" data-cat="web">
+            <div><div class="title">mikeastrology.com</div><div class="meta">Personal interest project · Astrology &amp; web build</div></div>
+            <a class="btn" href="https://mikeastrology.com" target="_blank" rel="noopener">Visit ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Michael Septimo · mseptimo2013@gmail.com · WhatsApp +843456104487</span>
+      <span>Interactive portfolio · Confidential employer details excluded</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+  <script>
+    // ---------- Tabs + URL hash deep-linking ----------
+    const VALID_TABS = ["overview", "sales", "amazon", "ops", "timeline", "files"];
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const views = document.querySelectorAll(".view");
+
+    function activateTab(name, updateHash = true) {
+      const target = VALID_TABS.includes(name) ? name : "overview";
+      tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === target));
+      views.forEach(v => v.classList.toggle("active", v.id === "view-" + target));
+      if (updateHash) history.replaceState(null, "", "#" + target);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    tabBtns.forEach(btn => btn.addEventListener("click", () => activateTab(btn.dataset.tab)));
+    document.querySelectorAll("[data-jump]").forEach(card =>
+      card.addEventListener("click", () => activateTab(card.dataset.jump))
+    );
+
+    const initialHash = location.hash.replace("#", "");
+    if (VALID_TABS.includes(initialHash)) activateTab(initialHash, false);
+    window.addEventListener("hashchange", () => {
+      const h = location.hash.replace("#", "");
+      if (VALID_TABS.includes(h)) activateTab(h, false);
+    });
+
+    // ---------- Theme toggle ----------
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeToggle");
+    function setTheme(t) {
+      root.setAttribute("data-theme", t);
+      themeBtn.textContent = t === "dark" ? "Light" : "Dark";
+      try { localStorage.setItem("mike_dash_theme", t); } catch (_) {}
+    }
+    try {
+      const saved = localStorage.getItem("mike_dash_theme");
+      if (saved === "dark" || saved === "light") setTheme(saved);
+    } catch (_) {}
+    themeBtn.addEventListener("click", () => {
+      setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    // ---------- Copy buttons + Toast ----------
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+    async function copyText(text, label = "Copied to clipboard") {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(label);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(label);
+      }
+    }
+    document.querySelectorAll("[data-copy]").forEach(btn =>
+      btn.addEventListener("click", () => copyText(btn.dataset.copy, "Copied: " + btn.dataset.copy))
+    );
+    document.getElementById("copyIntroBtn").addEventListener("click", () => {
+      copyText(
+        "Hi, I'm Michael Septimo. I've worked B2B sales and customer support since 2010 (C2 English), taught for 3 years, and build practical quoting and spreadsheet tools—checking every AI output against real source docs before it goes out.",
+        "Copied 3-line intro!"
+      );
+    });
+
+    // ---------- VA Lane Filter ----------
+    const vaChips = document.querySelectorAll("#vaFilters .chip");
+    const vaCards = document.querySelectorAll(".va-card");
+    vaChips.forEach(chip => chip.addEventListener("click", () => {
+      const v = chip.dataset.va;
+      vaChips.forEach(c => c.classList.toggle("active", c === chip));
+      vaCards.forEach(card => card.classList.toggle("hidden", v !== "all" && card.dataset.lane !== v));
+    }));
+
+    // ---------- File Category Filter ----------
+    const fileChips = document.querySelectorAll("#fileFilters .chip");
+    const fileCards = document.querySelectorAll(".file-card");
+    fileChips.forEach(chip => chip.addEventListener("click", () => {
+      const cat = chip.dataset.file;
+      fileChips.forEach(c => c.classList.toggle("active", c === chip));
+      fileCards.forEach(card => card.classList.toggle("hidden", cat !== "all" && card.dataset.cat !== cat));
+    }));
+
+    // ---------- Demo 1: Amazon Brand Fit Mini-Scorer ----------
+    const amzIds = ["amzRev", "amzMargin", "amzRating", "amzReviews"];
+    function calcAmz() {
+      const rev = Number(document.getElementById("amzRev").value) || 0;
+      const margin = Number(document.getElementById("amzMargin").value) || 0;
+      const rating = Number(document.getElementById("amzRating").value) || 0;
+      const reviews = Number(document.getElementById("amzReviews").value) || 0;
+
+      let score = 0;
+      const notes = [];
+
+      if (rev >= 30000 && rev <= 100000) { score += 30; notes.push("revenue in sweet spot"); }
+      else if (rev >= 15000 && rev <= 150000) { score += 15; notes.push("revenue outside core band"); }
+      else { notes.push("revenue too small/large for small-agency fit"); }
+
+      if (margin >= 30) { score += 30; notes.push("healthy margin"); }
+      else if (margin >= 20) { score += 15; notes.push("tight margin"); }
+      else { notes.push("low margin"); }
+
+      if (rating >= 4.2 && rating <= 4.9) { score += 20; notes.push("solid reviews"); }
+      else if (rating >= 3.8) { score += 10; notes.push("review quality needs check"); }
+      else { notes.push("weak rating"); }
+
+      if (reviews >= 100) { score += 20; }
+      else if (reviews >= 40) { score += 10; notes.push("early review volume"); }
+      else { notes.push("very low review count"); }
+
+      document.getElementById("amzScoreText").textContent = "Demo Score: " + score + " / 100";
+      document.getElementById("amzReasonText").textContent = notes.join(" · ");
+      const pill = document.getElementById("amzVerdict");
+      pill.className = "verdict-pill " + (score >= 80 ? "verdict-good" : score >= 50 ? "verdict-warn" : "verdict-bad");
+      pill.textContent = score >= 80 ? "Strong Fit" : score >= 50 ? "Watch / Review" : "Pass";
+    }
+    amzIds.forEach(id => document.getElementById(id).addEventListener("input", calcAmz));
+    calcAmz();
+
+    // ---------- Demo 2: Sample Quote Toggle ----------
+    const DEMO_ITEMS = [
+      { sku: "DEMO-101", desc: "Modular Guardrail Section (Sample)", qty: 4, unit: 420 },
+      { sku: "DEMO-204", desc: "Weighted Base Plate (Sample)", qty: 8, unit: 85 },
+      { sku: "DEMO-310", desc: "Hardware & Fastener Kit (Sample)", qty: 2, unit: 95 }
+    ];
+    function fmt(n) {
+      return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function calcQuote() {
+      const mult = document.getElementById("qMarkup").checked ? 1.15 : 1.0;
+      const ship = document.getElementById("qShip").checked ? 120 : 0;
+      const exempt = document.getElementById("qTaxExempt").checked;
+      const rate = exempt ? 0 : Number(document.getElementById("qTaxRate").value);
+
+      let sub = 0;
+      const body = document.getElementById("qBody");
+      body.innerHTML = DEMO_ITEMS.map(it => {
+        const unit = it.unit * mult;
+        const line = unit * it.qty;
+        sub += line;
+        return `<tr><td><code>${it.sku}</code></td><td>${it.desc}</td><td class="num">${it.qty}</td><td class="num">${fmt(unit)}</td><td class="num">${fmt(line)}</td></tr>`;
+      }).join("");
+
+      const tax = sub * rate;
+      const total = sub + ship + tax;
+      document.getElementById("qTotals").innerHTML =
+        `<span>Subtotal: <strong>${fmt(sub)}</strong></span>` +
+        `<span>Shipping: <strong>${fmt(ship)}</strong></span>` +
+        `<span>Tax (${(rate * 100).toFixed(2)}%): <strong>${fmt(tax)}</strong></span>` +
+        `<span style="color:var(--accent-ink);">Total: <strong>${fmt(total)}</strong></span>`;
+    }
+    ["qMarkup", "qShip", "qTaxExempt", "qTaxRate"].forEach(id =>
+      document.getElementById(id).addEventListener("change", calcQuote)
+    );
+    calcQuote();
+  </script>
+</body>
+</html>
