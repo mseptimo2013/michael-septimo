@@ -65,7 +65,7 @@
     a:hover { text-decoration: underline; }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 20px 18px 64px;
     }
@@ -80,22 +80,24 @@
       border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-weight: 700;
       font-size: 14px;
       letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .brand-dot {
       width: 9px;
@@ -106,20 +108,26 @@
     }
     .nav-tabs {
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 4px;
+      flex-wrap: nowrap;
       align-items: center;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
+    .nav-tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
       border: 1px solid transparent;
       background: transparent;
       color: var(--ink-soft);
       font: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 7px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.15s ease;
     }
     .tab-btn:hover { background: var(--surface-2); color: var(--ink); }
@@ -661,8 +669,9 @@
       <nav class="nav-tabs" role="tablist" aria-label="Dashboard sections">
         <button class="tab-btn active" data-tab="overview">Overview</button>
         <button class="tab-btn" data-tab="sales">Sales &amp; CSR</button>
-        <button class="tab-btn" data-tab="amazon">Amazon Research &amp; PPC</button>
-        <button class="tab-btn" data-tab="ops">Ops &amp; AI Systems</button>
+        <button class="tab-btn" data-tab="amazon">Amazon &amp; PPC</button>
+        <button class="tab-btn" data-tab="ops">Sales Support &amp; Ops</button>
+        <button class="tab-btn" data-tab="build">What I Build</button>
         <button class="tab-btn" data-tab="timeline">Work History</button>
         <button class="tab-btn" data-tab="files">All Files</button>
         <button class="theme-btn" id="themeToggle" title="Switch theme">Dark</button>
@@ -836,7 +845,7 @@
         </article>
         <article class="card compact clickable" data-jump="ops">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
-            <h3 style="margin:0 0 6px;">Ops &amp; AI Systems</h3>
+            <h3 style="margin:0 0 6px;">Sales Support &amp; Ops</h3>
             <span style="font-size:12px;font-weight:700;color:var(--accent);">Open tab →</span>
           </div>
           <p style="margin-bottom:8px;"><strong>Highlight:</strong> Built a 3-tab Quote, PO &amp; Tax Desk in the browser plus an automatic Excel pricebook updater for B2B industrial safety equipment.</p>
@@ -851,6 +860,15 @@
           <p style="font-size:12.8px;color:var(--ink-muted);margin:0;"><strong>Inside:</strong> Filterable freelance/VA specialties and the complete dated career timeline.</p>
         </article>
       </div>
+
+      <article class="card compact clickable" data-jump="build" style="margin-top:14px;border-left:4px solid var(--accent);background:var(--accent-soft);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
+          <h3 style="margin:0 0 6px;color:var(--accent-ink);">Operations Systems &amp; Workflow Automation (What I Build)</h3>
+          <span style="font-size:12px;font-weight:700;color:var(--accent);">Open tab →</span>
+        </div>
+        <p style="margin-bottom:6px;color:var(--ink);"><strong>One-time fixes that make daily work simple:</strong> Simple websites, custom quote calculators, messy spreadsheet cleanup, Drive/OneDrive/PC folder resets, one-link sales hubs, and local file tools—no monthly retainer needed.</p>
+        <p style="font-size:12.8px;color:var(--ink-soft);margin:0;"><strong>Inside:</strong> Plain-English breakdown of all 6 solutions plus matching resume skills.</p>
+      </article>
 
       <div class="card" style="margin-top:16px;">
         <p style="font-size:13.5px;color:var(--ink-muted);margin:0;">
@@ -1048,7 +1066,7 @@
     <!-- ===================== OPS & AI SYSTEMS ===================== -->
     <section id="view-ops" class="view">
       <div class="card">
-        <h2>Sales Support, Quoting Ops &amp; AI Systems</h2>
+        <h2>Sales Support &amp; Operations</h2>
         <p>
           Currently supporting a <strong>B2B Industrial Safety Equipment</strong> team (Nov 2026 – Present — company &amp; client names withheld for confidentiality). To speed up daily quoting and reduce mistakes, I built an easy-to-use <strong>3-tab Quote &amp; Order Desk</strong> that runs right in a web browser, plus an automatic <strong>Excel pricebook updater</strong>—work that earned me internal AI workflow assignments.
         </p>
@@ -1168,6 +1186,94 @@
             Caught an AI assistant assuming a standard Member account could download files from an Admin-only panel and pushing to send an unreviewed safety-critical checklist to leadership. Held the send, documented the real permission blockers clearly, and routed human technical review first.
           </div>
         </details>
+      </div>
+    </section>
+
+    <!-- ===================== WHAT I BUILD ===================== -->
+    <section id="view-build" class="view">
+      <div class="card" style="border-left:4px solid var(--accent);">
+        <h2>Operations Systems &amp; Workflow Automation (What I Build)</h2>
+        <p style="font-size:14.8px;color:var(--ink);line-height:1.65;">
+          Send me one messy part of your business—a clunky price sheet, chaotic folders, or an outdated website—and I'll turn it into something simple anyone on your team can use. Clear scope, built to hand over cleanly, no monthly retainer required.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card compact">
+          <h3>1. Simple Business Website Setup</h3>
+          <p><strong>The problem:</strong> No website yet, or an old one that looks broken on phones and brings in zero inquiries.</p>
+          <p><strong>What you get:</strong> A clean, fast, mobile-friendly site with a contact or booking button, basic SEO setup, and analytics—hosted free (you only pay for your own <strong>.com</strong> domain if you want one).</p>
+          <div class="tags">
+            <span class="tag">Website Setup &amp; Launch</span>
+            <span class="tag">Landing Page Design</span>
+            <span class="tag">Basic SEO &amp; Analytics</span>
+          </div>
+        </article>
+
+        <article class="card compact">
+          <h3>2. Custom Quote &amp; Pricing Calculator</h3>
+          <p><strong>The problem:</strong> Quoting takes forever, reps copy numbers from old spreadsheets, and pricing or tax mistakes slip into estimates.</p>
+          <p><strong>What you get:</strong> Your pricebook turned into a simple click-and-pick calculator right in a web browser—with shipping/tax toggles and copy-ready totals ready to paste into QuickBooks or email.</p>
+          <div class="tags">
+            <span class="tag">Internal Tool &amp; Dashboard Building</span>
+            <span class="tag">Quoting &amp; Pricing Workflows</span>
+            <span class="tag">Sales Ops Support</span>
+          </div>
+        </article>
+
+        <article class="card compact">
+          <h3>3. Messy Spreadsheet Fix &amp; Automation</h3>
+          <p><strong>The problem:</strong> Someone spends hours every week copying, filtering, scoring, or updating the same Excel or Google Sheet by hand.</p>
+          <p><strong>What you get:</strong> Clean formulas, dropdowns, auto-scoring rules, or a small script (Google Apps Script or Python) that keeps changing pricebooks and tracking sheets updated cleanly.</p>
+          <div class="tags">
+            <span class="tag">Spreadsheet Automation</span>
+            <span class="tag">Google Apps Script</span>
+            <span class="tag">Data Cleaning &amp; Reporting</span>
+          </div>
+        </article>
+
+        <article class="card compact">
+          <h3>4. Drive, OneDrive &amp; PC Folder Reset</h3>
+          <p><strong>The problem:</strong> Nobody on the team can find files fast—invoices, quotes, and client docs are dumped across random folders.</p>
+          <p><strong>What you get:</strong> A clean folder layout, simple file-naming rules, a 1-click template for new client or job folders, and a 1-page cheat sheet showing everyone where things live.</p>
+          <div class="tags">
+            <span class="tag">Cloud Workspace Organization</span>
+            <span class="tag">File-Naming Standards</span>
+            <span class="tag">SOP Documentation</span>
+          </div>
+        </article>
+
+        <article class="card compact">
+          <h3>5. One-Link Portfolio / Sales Hub</h3>
+          <p><strong>The problem:</strong> Sending clients, prospects, or hiring managers ten scattered email links, PDFs, and videos every time you pitch.</p>
+          <p><strong>What you get:</strong> One clean, shareable page—just like the dashboard you're looking at right now—organizing your story, proof, samples, tools, and contact buttons in one place.</p>
+          <div class="tags">
+            <span class="tag">Sales Enablement Hubs</span>
+            <span class="tag">Client Resource Pages</span>
+            <span class="tag">Proof Organization</span>
+          </div>
+        </article>
+
+        <article class="card compact">
+          <h3>6. Simple Local File &amp; Workflow Tools</h3>
+          <p><strong>The problem:</strong> Paying monthly subscriptions for tiny everyday tasks—merging PDFs, converting images, transcribing audio, or cleaning rough text.</p>
+          <p><strong>What you get:</strong> A simple tool that runs right on your own computer so you own it outright—private files stay off random websites and you stop paying another monthly fee.</p>
+          <div class="tags">
+            <span class="tag">AI-Assisted Workflow Automation</span>
+            <span class="tag">Process Simplification</span>
+            <span class="tag">AI Output Verification &amp; QA</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h2>Want to Simplify Something?</h2>
+        <p style="margin-bottom:12px;">Tell me the one spreadsheet, folder setup, website, or repetitive task slowing your team down—we'll keep it simple and straightforward.</p>
+        <div class="action-row">
+          <button class="btn primary" data-copy="mseptimo2013@gmail.com">Copy Email</button>
+          <button class="btn" data-copy="+843456104487">Copy WhatsApp</button>
+          <button class="btn" data-jump="ops">See Real Work Examples → Sales Support &amp; Ops</button>
+        </div>
       </div>
     </section>
 
@@ -1469,7 +1575,7 @@
 
   <script>
     // ---------- Tabs + URL hash deep-linking ----------
-    const VALID_TABS = ["overview", "sales", "amazon", "ops", "timeline", "files"];
+    const VALID_TABS = ["overview", "sales", "amazon", "ops", "build", "timeline", "files"];
     const tabBtns = document.querySelectorAll(".tab-btn");
     const views = document.querySelectorAll(".view");
 
